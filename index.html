@@ -1,12 +1,551 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jesus Soto, Mechatronics Engineer/Applied AI and computer vision developer</title>
+<meta name="description" content="Mechatronics engineer and applied AI graduate student working in computer vision, imaging, machine learning and industrial IoT. Looking for a PhD position.">
+<meta property="og:title" content="[Your Name], mechatronics engineer and computer vision developer">
+<meta property="og:description" content="Computer vision, imaging, machine learning and industrial IoT. Looking for a PhD position.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #ffffff;
+  --enclosure: #cfded4;   /* machine-tool green, used behind the header and hero */
+  --ink: #0d3b2e;
+  --ink-soft: #3d6054;
+  --belt: #22332c;
+  --signal: #ffc700;      /* safety yellow, only for controls and focus */
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+  --wide: 76rem;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.125rem/1.55 "Fira Sans", "Segoe UI", sans-serif;
+}
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--signal); }
+.wrap { max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 2; }
+
+/* Header and hero */
+.top { background: var(--enclosure); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2rem; padding-block: 1.25rem; }
+.logo { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 800; font-size: 1.25rem; text-decoration: none; }
+.logo img { display: block; height: 2.75rem; width: auto; max-width: 12rem; }
+nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+nav a { display: inline-block; padding-block: .4rem; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) clamp(13rem, 25vw, 20rem); gap: clamp(2rem, 6vw, 6rem); align-items: end; padding-block: clamp(1.5rem, 4vw, 3.5rem) 0; }
+.hero-text { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+h1 { margin: 0 0 1.25rem; font-size: clamp(2.75rem, 7.2vw, 6rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+.lead { margin: 0 0 1rem; max-width: 34em; font-size: clamp(1.2rem, 1.7vw, 1.45rem); line-height: 1.4; }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin: 1.75rem 0 0; padding: 0; list-style: none; font-weight: 500; }
+.photo { margin: 0; aspect-ratio: 4 / 5; background: var(--ink); color: var(--enclosure); display: grid; place-items: center; text-align: center; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo span { padding: 1rem; font-size: 1rem; }
+
+/* Inspection line demo */
+.demo { background: var(--belt); color: #fff; }
+.demo canvas { display: block; width: 100%; height: 236px; }
+.stages { display: none; }
+.panel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding-block: 1rem 2.5rem; }
+.panel > div { padding-inline: clamp(1.25rem, 2vw, 2rem); }
+.panel h2 { margin: 0 0 .4rem; font-size: 1.35rem; line-height: 1.25; }
+.panel p { margin: 0 0 1rem; }
+.panel label { display: block; font-weight: 500; }
+#score { font-weight: 500; }
+#message { overflow-wrap: anywhere; font-size: 1rem; min-height: 3.1em; }
+input[type=range] { width: 100%; height: 2rem; margin: 0 0 .75rem; accent-color: var(--signal); }
+button { font: inherit; font-weight: 500; color: #fff; background: none; border: 2px solid #fff; padding: .5rem 1rem; cursor: pointer; min-height: 2.75rem; }
+.demo table { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.demo caption { text-align: left; font-weight: 500; }
+.demo th { font-weight: 400; text-align: left; width: 4.75rem; padding: 0; }
+.demo td { padding: 0; }
+.demo td:last-child { width: 2.25rem; text-align: right; font-variant-numeric: tabular-nums; }
+.track span { display: block; height: .6rem; width: 0; background: var(--enclosure); }
+.demo :focus-visible { outline-color: #fff; }
+
+/* Content */
+main section { padding-block: clamp(3.5rem, 7vw, 6rem); }
+main section + section { border-top: 1px solid var(--ink); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); }
+main h2 { margin: 0; font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+h3 { margin: 0 0 .35rem; font-size: 1.35rem; line-height: 1.25; font-weight: 800; }
+p { margin: 0 0 1rem; max-width: 38em; }
+.stack > * + * { margin-top: 2.25rem; }
+.stack p:last-child { margin-bottom: 0; }
+.tools { color: var(--ink-soft); font-size: 1rem; }
+.group { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.group-title { margin: 0; font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
+dl { margin: 0; }
+dt { font-weight: 800; font-size: 1.2rem; }
+dd { margin: 0 0 1.75rem; max-width: 38em; }
+dd:last-child { margin-bottom: 0; }
+
+.contact { background: var(--ink); color: #fff; padding-block: clamp(3.5rem, 7vw, 6rem); }
+.contact h2 { margin: 0 0 1rem; max-width: 16em; font-size: clamp(2rem, 4.5vw, 3.5rem); line-height: 1.05; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.contact :focus-visible { outline-color: #fff; }
+
+@media (max-width: 760px) {
+  .hero, .split, .panel { grid-template-columns: minmax(0, 1fr); }
+  .stages { display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; text-align: center; font-size: .9rem; line-height: 1.2; font-weight: 500; padding-block: .6rem; }
+  .panel { gap: 1.5rem; }
+  .panel > div { padding-inline: var(--gutter); }
+  .hero { gap: 0; }
+  .photo { width: min(70%, 16rem); margin-bottom: 2rem; order: -1; }
+}
+@media (min-width: 761px) and (max-width: 1050px) { .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1.5rem; } .stages { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; font-weight: 500; padding-block: .6rem; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
 </head>
 <body>
-  <h1>Hello, World!</h1>
-  <p>Hosted with GitHub Pages.</p>
+<a class="skip" href="#research">Skip to content</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <!-- LOGO: save yours as assets/logo.png. Until then the text shows instead. -->
+    <a class="logo" href="#"><img src="assets/logo.png" alt="[Your Name], home" onerror="this.replaceWith('[Your logo]')"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap hero">
+    <div class="hero-text">
+      <h1>[Your Name]</h1>
+      <p class="lead">Mechatronics engineer working in computer vision, imaging, machine learning and industrial IoT. I build systems that let machines see, decide and report.</p>
+      <p class="lead">I am completing graduate studies in applied AI and looking for a PhD position starting in 2028-2029.</p>
+      <ul class="links">
+        <li><a href="mailto:jmdrst@gmail.com">Email me</a></li>
+        <li><a href="assets/cv.pdf">Read my CV</a></li>
+        <li><a href="https://github.com/mdrst">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/jesus-soto-mdr">LinkedIn</a></li>
+      </ul>
+    </div>
+    <!-- PHOTO: save yours as assets/photo.jpg (portrait, about 800 x 1000 px). -->
+    <figure class="photo"><img src="assets/photo.jpg" alt="Portrait of Jesus" onerror="const s=document.createElement('span');s.textContent='Your photo goes here';this.replaceWith(s)"></figure>
+  </div>
+</header>
+
+<div class="demo">
+  <div class="stages" aria-hidden="true"><span>Imaging</span><span>Computer vision</span><span>Machine learning</span><span>IIoT</span></div>
+  <canvas id="belt" role="img" aria-label="Metal parts moving through four stages: a camera image, detected edges, an identified part, and a reading sent to the network."></canvas>
+  <div class="panel">
+    <div>
+      <h2>Imaging</h2>
+      <p>A camera captures each part. Add noise to see what a poor image does to every stage after it.</p>
+      <label for="noise">Image noise</label>
+      <input id="noise" type="range" min="0" max="100" value="12">
+      <button id="run" type="button">Pause line</button>
+    </div>
+    <div>
+      <h2>Computer vision</h2>
+      <p>Edge detection and segmentation separate the part from the belt and measure its shape.</p>
+    </div>
+    <div>
+      <h2>Machine learning</h2>
+      <p>A small model, trained in your browser when this page opened, uses those measurements to name the part.</p>
+      <p id="score"></p>
+    </div>
+    <div>
+      <h2>Industrial IoT</h2>
+      <p>Each result becomes a message that a dashboard can count. This one stays on your device.</p>
+      <p id="message"></p>
+      <table>
+        <caption>Parts counted</caption>
+        <tbody>
+          <tr><th scope="row">gear</th><td class="track"><span id="b-gear"></span></td><td id="n-gear">0</td></tr>
+          <tr><th scope="row">nut</th><td class="track"><span id="b-nut"></span></td><td id="n-nut">0</td></tr>
+          <tr><th scope="row">washer</th><td class="track"><span id="b-washer"></span></td><td id="n-washer">0</td></tr>
+          <tr><th scope="row">bolt</th><td class="track"><span id="b-bolt"></span></td><td id="n-bolt">0</td></tr>
+          <tr><th scope="row">bracket</th><td class="track"><span id="b-bracket"></span></td><td id="n-bracket">0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="research">
+    <div class="wrap split">
+      <h2>What I want to research</h2>
+      <div class="stack">
+        <div>
+          <h3>Models that stay reliable after installation</h3>
+          <p>Cameras shift, lighting changes and products get redesigned. I want to know how connected machines can notice that a vision model is getting worse, and fix it with little new data.</p>
+        </div>
+        <div>
+          <h3>Large images on small computers</h3>
+          <p>A 24-megapixel frame holds the detail an inspection needs, and more pixels than an embedded GPU can process in real time. I am interested in how detectors can decide where that detail is worth the time.</p>
+        </div>
+        <div>
+          <h3>Finding defects nobody has photographed yet</h3>
+          <p>Factories have thousands of images of good parts and very few of broken ones. I want to test when generated damage is a fair substitute for the real thing, and when it misleads the model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- To link a project, add inside it: <p><a href="https://github.com/...">See the code</a></p> -->
+  <section id="projects">
+    <div class="wrap">
+      <h2>Projects</h2>
+
+      <div class="split group">
+        <p class="group-title">Computer vision and imaging</p>
+        <div class="stack">
+          <article>
+            <h3>Cable inspection on the production line</h3>
+            <p>A lightweight neural network that identifies small cables as they are inspected. It is trained in Databricks, then exported to run on a Jetson Orin NX beside the camera.</p>
+            <p class="tools">Basler GigE camera, PyTorch, ONNX, TensorRT, Databricks</p>
+          </article>
+          <article>
+            <h3>Object detection at 24 megapixels</h3>
+            <p>An inference pipeline that feeds a 24-megapixel industrial camera into a Fast R-CNN detector on a 16 GB Jetson. The hard part is keeping capture and inference in step without exhausting shared memory.</p>
+            <p class="tools">Fast R-CNN, pypylon, OpenCV, Jetson Orin NX</p>
+          </article>
+          <article>
+            <h3>Reading text on moving bottles</h3>
+            <p>Text recognition for bottles on a conveyor using the Florence-2 vision-language model. In progress: I am validating on still bottles before moving to the belt.</p>
+            <p class="tools">Florence-2, Basler GigE camera, Jetson Orin NX</p>
+          </article>
+          <article>
+            <h3>Custom object detection in a headset</h3>
+            <p>Moving a detector I fine-tuned in PyTorch onto a Meta Quest 3, so it labels objects through the headset's cameras. In progress.</p>
+            <p class="tools">PyTorch, ONNX, Unity Sentis, Meta Quest 3</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="split group">
+        <p class="group-title">Machine learning and simulation</p>
+        <div class="stack">
+          <article>
+            <h3>CAD-AI Renderer</h3>
+            <p>Describe a part in plain language and get a drawing in AutoCAD. A language model writes the AutoLISP that draws it. Built by a student team using Scrum.</p>
+            <p class="tools">Large language models, AutoLISP, AutoCAD</p>
+          </article>
+          <article>
+            <h3>Connected and automated parking</h3>
+            <p>A simulation that joins vehicle-to-everything radio, path planning and vehicle control, tested across several parking scenarios.</p>
+            <p class="tools">MATLAB, Simulink, RRT planning, model predictive control</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="split group">
+        <p class="group-title">Connected devices and electronics</p>
+        <div class="stack">
+          <article>
+            <h3>Skinner box controller</h3>
+            <p>An ESP32 device for behavioral experiments. It counts responses, dispenses on fixed-ratio reinforcement schedules and returns its motor to the origin after each delivery.</p>
+            <p class="tools">ESP32, stepper motor, OLED display</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap split">
+      <h2>Background</h2>
+      <dl>
+        <dt>Master's in Applied Artificial Intelligence</dt>
+        <dd>Tecnológico de Monterrey, in progress</dd>
+        <dt>Master's in Software Project Management</dt>
+        <dd>[University], [years]</dd>
+        <dt>Bachelor's in Mechatronics Engineering</dt>
+        <dd>[University], [year]</dd>
+        <dt>Data science, process and manufacturing engineering</dt>
+        <dd>[Company], [role], [years]</dd>
+        <dt>Languages</dt>
+        <dd>Spanish and English</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Supervising a PhD in computer vision, machine learning or industrial AI? I would like to talk.</h2>
+    <p>I am based in Mexico and open to research positions, collaborations and questions about any project here.</p>
+    <ul class="links">
+      <li><a href="mailto:[your-email]">[your-email]</a></li>
+      <li><a href="https://github.com/[your-username]">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/[your-linkedin]">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+// Inspection line demo. Everything here is computed live on the page:
+// 1 imaging (render + sensor noise), 2 computer vision (Sobel edges, segmentation),
+// 3 machine learning (Gaussian classifier trained on load), 4 IIoT (message + counts).
+(function () {
+  const N = 96, BG = 58, H = 236, BELT = 176;
+  const KINDS = ['gear', 'nut', 'washer', 'bolt', 'bracket'];
+  const $ = id => document.getElementById(id);
+  const canvas = $('belt'), ctx = canvas.getContext('2d');
+  const noiseInput = $('noise'), run = $('run'), msg = $('message'), score = $('score');
+
+  // Repeatable random numbers
+  function rng(seed) {
+    let a = (seed * 2654435761) >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const gauss = r => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+  const newCanvas = () => { const c = document.createElement('canvas'); c.width = c.height = N; return c; };
+
+  // Part shapes, drawn around the origin
+  function shape(c, kind) {
+    c.beginPath();
+    const poly = (n, r, a0) => {
+      for (let i = 0; i < n; i++) {
+        const a = a0 + i * 2 * Math.PI / n;
+        c[i ? 'lineTo' : 'moveTo'](r * Math.cos(a), r * Math.sin(a));
+      }
+      c.closePath();
+    };
+    const hole = (x, y, r) => { c.moveTo(x + r, y); c.arc(x, y, r, 0, 2 * Math.PI); };
+    if (kind === 'gear') {
+      for (let i = 0; i < 40; i++) {
+        const a = i * 2 * Math.PI / 40, r = i % 4 < 2 ? 36 : 27;
+        c[i ? 'lineTo' : 'moveTo'](r * Math.cos(a), r * Math.sin(a));
+      }
+      c.closePath(); hole(0, 0, 9);
+    } else if (kind === 'nut') { poly(6, 32, 0); hole(0, 0, 15); }
+    else if (kind === 'washer') { hole(0, 0, 30); hole(0, 0, 14); }
+    else if (kind === 'bolt') { c.rect(-38, -15, 15, 30); c.rect(-24, -8, 60, 16); }
+    else {
+      c.moveTo(-30, -30); c.lineTo(-10, -30); c.lineTo(-10, 10); c.lineTo(30, 10); c.lineTo(30, 30); c.lineTo(-30, 30);
+      c.closePath(); hole(-20, -17, 5); hole(17, 20, 5);
+    }
+  }
+
+  const work = newCanvas(), wctx = work.getContext('2d', { willReadFrequently: true });
+
+  // Stage 1: a grayscale image of the part with sensor noise
+  function capture(kind, angle, scale, sigma, r) {
+    wctx.setTransform(1, 0, 0, 1, 0, 0);
+    wctx.fillStyle = `rgb(${BG},${BG},${BG})`; wctx.fillRect(0, 0, N, N);
+    wctx.translate(N / 2, N / 2); wctx.rotate(angle); wctx.scale(scale, scale);
+    const g = wctx.createLinearGradient(-36, -36, 36, 36);
+    g.addColorStop(0, '#e6e6e6'); g.addColorStop(1, '#a8a8a8');
+    wctx.fillStyle = g; shape(wctx, kind); wctx.fill('evenodd');
+    const px = wctx.getImageData(0, 0, N, N).data, img = new Float32Array(N * N);
+    for (let i = 0; i < img.length; i++) img[i] = Math.max(0, Math.min(255, px[i * 4] + sigma * gauss(r)));
+    return img;
+  }
+
+  // Stage 2: smooth, find edges, separate the part from the belt
+  function analyze(img) {
+    const s = new Float32Array(N * N).fill(BG), edge = new Float32Array(N * N), hist = new Array(256).fill(0);
+    for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) {
+      let t = 0;
+      for (let j = -1; j < 2; j++) for (let i = -1; i < 2; i++) t += img[(y + j) * N + x + i];
+      s[y * N + x] = t / 9;
+    }
+    for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) {
+      const p = y * N + x;
+      const gx = s[p - N + 1] + 2 * s[p + 1] + s[p + N + 1] - s[p - N - 1] - 2 * s[p - 1] - s[p + N - 1];
+      const gy = s[p + N - 1] + 2 * s[p + N] + s[p + N + 1] - s[p - N - 1] - 2 * s[p - N] - s[p - N + 1];
+      edge[p] = Math.hypot(gx, gy);
+    }
+    for (const v of s) hist[v | 0]++;
+    // Otsu threshold
+    let sum = 0, sb = 0, wb = 0, best = -1, th = 120;
+    hist.forEach((h, i) => { sum += i * h; });
+    for (let i = 0; i < 256; i++) {
+      wb += hist[i]; if (!wb) continue;
+      const wf = N * N - wb; if (!wf) break;
+      sb += i * hist[i];
+      const d = sb / wb - (sum - sb) / wf, v = wb * wf * d * d;
+      if (v > best) { best = v; th = i; }
+    }
+    // Connected regions: largest bright one is the part, enclosed dark ones are holes
+    const mark = new Int32Array(N * N), stack = [];
+    let part = [], holes = 0, holeArea = 0, id = 0;
+    for (let p0 = 0; p0 < N * N; p0++) {
+      if (mark[p0]) continue;
+      const on = s[p0] > th, reg = []; let border = false;
+      mark[p0] = ++id; stack.push(p0);
+      while (stack.length) {
+        const p = stack.pop(), x = p % N, y = (p / N) | 0; reg.push(p);
+        if (!x || !y || x === N - 1 || y === N - 1) border = true;
+        for (const q of [x ? p - 1 : -1, x < N - 1 ? p + 1 : -1, y ? p - N : -1, y < N - 1 ? p + N : -1])
+          if (q >= 0 && !mark[q] && (s[q] > th) === on) { mark[q] = id; stack.push(q); }
+      }
+      if (on) { if (reg.length > part.length) part = reg; }
+      else if (!border && reg.length > 12) { holes++; holeArea += reg.length; }
+    }
+    const inside = new Uint8Array(N * N); part.forEach(p => { inside[p] = 1; });
+    let mx = 0, my = 0, x0 = N, y0 = N, x1 = 0, y1 = 0, per = 0;
+    for (const p of part) {
+      const x = p % N, y = (p / N) | 0; mx += x; my += y;
+      x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      if (!(inside[p - 1] && inside[p + 1] && inside[p - N] && inside[p + N])) per++;
+    }
+    const A = part.length || 1; mx /= A; my /= A;
+    let xx = 0, yy = 0, xy = 0, far = 1;
+    for (const p of part) {
+      const dx = p % N - mx, dy = ((p / N) | 0) - my;
+      xx += dx * dx; yy += dy * dy; xy += dx * dy; far = Math.max(far, dx * dx + dy * dy);
+    }
+    const root = Math.sqrt((xx - yy) ** 2 + 4 * xy * xy), elong = (xx + yy + root) / (xx + yy - root + 1);
+    return {
+      edge, inside, box: [x0, y0, x1, y1],
+      features: [A / 2000, Math.min(holes, 4), holeArea / A, Math.log(elong), per / Math.sqrt(A), (A + holeArea) / (Math.PI * far)]
+    };
+  }
+
+  // Stage 3: a Gaussian classifier, trained on 24 generated images of each part
+  const model = KINDS.map((kind, k) => {
+    const rows = [];
+    for (let i = 0; i < 24; i++) {
+      const r = rng(9000 + k * 100 + i);
+      rows.push(analyze(capture(kind, r() * 6.283, 0.92 + r() * 0.16, r() * 45, r)).features);
+    }
+    return rows[0].map((_, f) => {
+      const m = rows.reduce((a, b) => a + b[f], 0) / rows.length;
+      return [m, rows.reduce((a, b) => a + (b[f] - m) ** 2, 0) / rows.length + 0.004];
+    });
+  });
+  function predict(features) {
+    const logp = model.map(m => m.reduce((a, [mean, v], f) => a - (features[f] - mean) ** 2 / (2 * v) - Math.log(v) / 2, 0) / 4);
+    const top = Math.max(...logp), p = logp.map(l => Math.exp(l - top)), i = p.indexOf(1);
+    return { kind: KINDS[i], confidence: Math.min(0.99, 1 / p.reduce((a, b) => a + b, 0)) };
+  }
+
+  function toCanvas(fn) {
+    const c = newCanvas(), g = c.getContext('2d'), d = g.createImageData(N, N);
+    for (let p = 0; p < N * N; p++) { const v = fn(p); for (let j = 0; j < 4; j++) d.data[p * 4 + j] = v[j]; }
+    g.putImageData(d, 0, 0); return c;
+  }
+
+  const sigma = () => noiseInput.value * 1.5;
+  let cache = new Map();
+  function getPart(id) {
+    if (cache.has(id)) return cache.get(id);
+    const r = rng(id + 500), kind = KINDS[Math.floor(r() * KINDS.length)];
+    const img = capture(kind, r() * 6.283, 0.92 + r() * 0.16, sigma(), r), a = analyze(img);
+    const part = {
+      kind, box: a.box, read: predict(a.features),
+      raw: toCanvas(p => [img[p], img[p], img[p], 255]),
+      edges: toCanvas(p => { const e = Math.max(0, a.edge[p] - 90); return [207, 222, 212, Math.min(255, e)]; }),
+      mask: toCanvas(p => a.inside[p] ? [255, 199, 0, 90] : [0, 0, 0, 0]),
+      flat: toCanvas(p => a.inside[p] ? [207, 222, 212, 255] : [0, 0, 0, 0])
+    };
+    cache.set(id, part); return part;
+  }
+
+  // Sensor noise for the empty belt
+  let grain;
+  function makeGrain() {
+    const r = rng(77), c = document.createElement('canvas'); c.width = c.height = 128;
+    const g = c.getContext('2d'), d = g.createImageData(128, 128);
+    for (let i = 0; i < d.data.length; i += 4) {
+      d.data[i] = d.data[i + 1] = d.data[i + 2] = Math.max(0, BG + sigma() * gauss(r)); d.data[i + 3] = 255;
+    }
+    g.putImageData(d, 0, 0); grain = ctx.createPattern(c, 'repeat');
+  }
+
+  let W = 0, gap = 170, size = 124, offset = 0, last = 0, visible = true;
+  let running = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const counts = {}; KINDS.forEach(k => { counts[k] = 0; });
+  let sent = 0, correct = 0, nextId = null;
+
+  function publish(part) {
+    counts[part.read.kind]++; sent++; if (part.read.kind === part.kind) correct++;
+    msg.textContent = `{ "part": "${part.read.kind}", "confidence": ${part.read.confidence.toFixed(2)}, "count": ${counts[part.read.kind]} }`;
+    const max = Math.max(...Object.values(counts), 1);
+    KINDS.forEach(k => { $('n-' + k).textContent = counts[k]; $('b-' + k).style.width = 100 * counts[k] / max + '%'; });
+    score.textContent = `${correct} of ${sent} parts identified correctly.`;
+  }
+
+  function zone(x0, x1, fill, paint) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, x1 - x0, BELT); ctx.clip();
+    if (fill) { ctx.fillStyle = fill; ctx.fillRect(x0, 0, x1 - x0, BELT); }
+    paint(); ctx.restore();
+  }
+
+  function draw() {
+    const z = W / 4, half = size / 2, top = (BELT - size) / 2, k = size / N, items = [];
+    for (let id = Math.floor((-offset - half) / gap); id * gap + offset < W + half; id++)
+      items.push({ id, x: id * gap + offset, part: getPart(id) });
+    if (cache.size > 80) cache = new Map(items.map(i => [i.id, i.part]));
+    const put = name => items.forEach(i => ctx.drawImage(i.part[name], i.x - half, top, size, size));
+
+    const belt = () => {
+      ctx.save(); ctx.translate(offset % (128 * k), top); ctx.scale(k, k); ctx.fillStyle = grain;
+      ctx.fillRect(-140, -140, W / k + 280, 500); ctx.restore(); put('raw');
+    };
+    zone(0, z, null, belt);
+    zone(z, 2 * z, '#0d1a15', () => put('edges'));
+    zone(2 * z, 3 * z, null, () => {
+      belt(); put('mask');
+      ctx.strokeStyle = '#ffc700'; ctx.lineWidth = 2;
+      items.forEach(({ x, part: { box } }) => ctx.strokeRect(x - half + box[0] * k - 4, top + box[1] * k - 4, (box[2] - box[0]) * k + 8, (box[3] - box[1]) * k + 8));
+    });
+    zone(3 * z, W, '#0d3b2e', () => put('flat'));
+    ctx.fillStyle = '#fff'; for (let i = 1; i < 4; i++) ctx.fillRect(i * z - 1, 0, 2, BELT);
+
+    ctx.fillStyle = '#22332c'; ctx.fillRect(0, BELT, W, H - BELT);
+    ctx.textAlign = 'center';
+    const small = W < 600;
+    for (const { x, part } of items) {
+      if (x < 2 * z || x > W + half) continue;
+      const wrong = part.read.kind !== part.kind;
+      ctx.fillStyle = '#fff'; ctx.font = `500 ${small ? 15 : 18}px "Fira Sans", sans-serif`;
+      ctx.fillText(x < 3 * z ? `${part.read.kind} ${Math.round(part.read.confidence * 100)}%` : `${part.read.kind} sent`, x, BELT + 26);
+      if (wrong) { ctx.fillStyle = '#ffc700'; ctx.font = `400 ${small ? 13 : 15}px "Fira Sans", sans-serif`; ctx.fillText(`it is a ${part.kind}`, x, BELT + 47); }
+    }
+    // Report each part once, as it enters the last zone
+    const lead = Math.floor((3 * z - offset) / gap);
+    if (nextId === null) nextId = lead;
+    while (3 * z <= nextId * gap + offset) { publish(getPart(nextId)); nextId--; }
+  }
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth; const small = W < 600;
+    gap = small ? 104 : 180; size = small ? 84 : 124;
+    canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    nextId = null; draw();
+  }
+  function frame(now) {
+    if (!running || !visible) { last = 0; return; }
+    if (last) offset += Math.min(now - last, 50) * 0.045;
+    last = now; draw(); requestAnimationFrame(frame);
+  }
+  const start = () => { if (running && visible && !last) requestAnimationFrame(frame); };
+  const label = () => { run.textContent = running ? 'Pause line' : 'Run line'; };
+
+  noiseInput.addEventListener('input', () => { cache.clear(); makeGrain(); draw(); });
+  run.addEventListener('click', () => { running = !running; label(); start(); });
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; start(); }).observe(canvas);
+  addEventListener('resize', () => { if (canvas.clientWidth !== W) resize(); });
+  if (document.fonts) document.fonts.ready.then(draw);
+  makeGrain(); label(); resize(); start();
+  window.lineDemo = { KINDS, rng, test(s) { let ok = 0, n = 0; KINDS.forEach((k, i) => { for (let j = 0; j < 40; j++) { const r = rng(50000 + i * 100 + j); n++; if (predict(analyze(capture(k, r() * 6.283, 0.92 + r() * 0.16, s, r)).features).kind === k) ok++; } }); return ok / n; } };
+})();
+</script>
 </body>
 </html>
